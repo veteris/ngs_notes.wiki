@@ -1,0 +1,28 @@
+### Alignment
+bowtie2 \
+  -k 4 \ # report at most 4 alignments
+  -X 300 \ # Maximum fragment length for paired-end alignment
+  --local \
+  --mm \ # Memory mapped
+  -p 4 \ # Threads
+  -x ${bowtie_index} \ 
+  --no-mixed \
+  --no-discordant \ 
+  --dovetail \
+  -1 ${FASTQ_1} -2 ${FASTQ_2} \
+  -S ${RAW_SAM_FILE}
+
+### Filtering
+
+samtools documentation: <http://www.htslib.org/doc/samtools.html>
+Explanation of the samtools flags: <https://broadinstitute.github.io/picard/explain-flags.html>
+-F 1548 -f 2 : keeps the multimapping reads
+-F 1804 -f 2 : removes the multimapping reads
+samtools -u ${RAW_SAM_FILE} | samtools sort -@ 4 -o ${RAW_BAM_FILE}
+samtools view -F 1548 -f 2 -q 30 -u ${RAW_BAM_FILE} | samtools sort -n -@ 4 -o {$NAMESRT_BAM} 
+samtools fixmate -r ${NAMESRT_BAM} ${FIXMATE_BAM}
+samtools view -F 1548 -f 2 -u ${ALIGNED}.fixmate.SAM | samtools sort -@ 4 -o {$ALIGNED}.filt.SAM
+
+### Deduplication
+
+java -Xmx4G -jar ${MARKDUP} INPUT=${ALIGNED}.filt.SAM OUTPUT=${ALIGNED}.dedup.SAM METRICS_FILE=${ALIGNED}.dedup.QC VALIDATION_STRINGENCY=LENIENT ASSUME_SORTED=TRUE REMOVE_DUPLICATES=FALSE
