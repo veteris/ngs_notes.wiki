@@ -1,4 +1,5 @@
 ### Alignment
+```shell
 bowtie2 \
   -k 4 \ # report at most 4 alignments
   -X 300 \ # Maximum fragment length for paired-end alignment
@@ -11,7 +12,7 @@ bowtie2 \
   --dovetail \
   -1 ${FASTQ_1} -2 ${FASTQ_2} \
   -S ${RAW_SAM_FILE}
-
+```
 ### Filtering
 
 samtools documentation: <http://www.htslib.org/doc/samtools.html>
