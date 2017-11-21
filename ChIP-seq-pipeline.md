@@ -1,3 +1,9 @@
+### Tools used
+
+| Program | Language | Website | Documentation | Notes|
+|---|---|---|---|---|
+| Deeptools | Python | https://github.com/deeptools/deepTools | https://deeptools.readthedocs.io/en/latest/index.html | |
+
 ### Adapter trimming
 
 **Using cutadapt**
