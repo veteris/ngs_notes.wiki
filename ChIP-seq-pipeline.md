@@ -1,8 +1,18 @@
 ### Adapter trimming
 
+**Using cutadapt**
+
+**Using Trimmomatic**
 
 
 ### Alignment
+
+**Using STAR aligner**
+
+**Using bwa mem**
+
+
+**Using bowtie2**
 ```shell
 bowtie2 \
   -k 4 \ # report at most 4 alignments
