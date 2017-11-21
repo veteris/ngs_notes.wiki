@@ -1,3 +1,7 @@
+### Adapter trimming
+
+
+
 ### Alignment
 ```shell
 bowtie2 \
@@ -16,14 +20,23 @@ bowtie2 \
 ### Filtering
 
 samtools documentation: <http://www.htslib.org/doc/samtools.html>
+
 Explanation of the samtools flags: <https://broadinstitute.github.io/picard/explain-flags.html>
+
 -F 1548 -f 2 : keeps the multimapping reads
+
 -F 1804 -f 2 : removes the multimapping reads
+
+```shell
 samtools -u ${RAW_SAM_FILE} | samtools sort -@ 4 -o ${RAW_BAM_FILE}
 samtools view -F 1548 -f 2 -q 30 -u ${RAW_BAM_FILE} | samtools sort -n -@ 4 -o {$NAMESRT_BAM} 
 samtools fixmate -r ${NAMESRT_BAM} ${FIXMATE_BAM}
 samtools view -F 1548 -f 2 -u ${ALIGNED}.fixmate.SAM | samtools sort -@ 4 -o {$ALIGNED}.filt.SAM
+```
 
 ### Deduplication
 
+```shell
 java -Xmx4G -jar ${MARKDUP} INPUT=${ALIGNED}.filt.SAM OUTPUT=${ALIGNED}.dedup.SAM METRICS_FILE=${ALIGNED}.dedup.QC VALIDATION_STRINGENCY=LENIENT ASSUME_SORTED=TRUE REMOVE_DUPLICATES=FALSE
+```
+
