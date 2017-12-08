@@ -45,3 +45,9 @@ featureCounts \
         FM1/FM1.preshift.bam FM2/FM2.preshift.bam FM3/FM3.preshift.bam \
         KO1/KO1.preshift.bam KO2/KO2.preshift.bam KO3/KO3.preshift.bam
 ```
+
+## Analysis using DESeq2
+
+https://bioconductor.org/packages/release/bioc/html/DESeq2.html
+
+
