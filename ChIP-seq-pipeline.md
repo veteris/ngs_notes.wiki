@@ -15,8 +15,24 @@
 
 **Using STAR aligner**
 
-**Using bwa mem**
+**Using bwa aln**
+```shell
+bwa aln \
+  -q 5
+  -l 32 \
+  -k 2 \
+  -t 8 \
+  ${bwa_index}  $fastq_file_1 > $sai_file_1
 
+bwa sampe \
+  -a 1000 \
+  $index
+  $sai1
+  $sai2
+  fq1
+  fq2
+| gzip -nc > abcam.bwa.sam
+```
 
 **Using bowtie2**
 ```shell
