@@ -29,3 +29,8 @@ Flagstat.raw.txt
 12522262 + 0 with mate mapped to a different chr
 4688334 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
+
+```{shell}
+samtools view -F 1540 -u abcam.raw.bam | samtools sort -n -@ 4 -o abcam.namesrt.bam
+samtools fixmate -r abcam.namesrt.bam abcam.fixmate.bam
+```
