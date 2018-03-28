@@ -37,4 +37,10 @@ samtools view -F 1540 -u abcam.raw.bam | samtools sort -n -@ 4 -o abcam.namesrt.
 Run 29-03-2018
 ```{shell}
 samtools fixmate -r abcam.namesrt.bam abcam.fixmate.bam
+samtools view -@ 4 -u abcam.fixmate.bam | samtools sort -@4 -o abcam.filt.bam
+MARKDUP="/tools/picard-tools/1.119/MarkDuplicates.jar"
+java -Xmx8G -jar ${MARKDUP} INPUT=abcam.filt.bam output=abcam.dup.bam METRICS_FILE=abcam.markdup.txt VALIDATION_STRINGENCY=LENIENT REMOVE_DUPLICATES=false
+samtools view -@ 4 -F 1540 -u -b abcam.dup.bam | samtools sort -@ 4 -o abcam.final.bam
+samtools index abcam.final.bam
+samtools flagstat abcam.final.bam > flagstat.final.txt
 ```
