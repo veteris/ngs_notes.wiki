@@ -32,5 +32,9 @@ Flagstat.raw.txt
 
 ```{shell}
 samtools view -F 1540 -u abcam.raw.bam | samtools sort -n -@ 4 -o abcam.namesrt.bam
+```
+
+Run 29-03-2018
+```{shell}
 samtools fixmate -r abcam.namesrt.bam abcam.fixmate.bam
 ```
