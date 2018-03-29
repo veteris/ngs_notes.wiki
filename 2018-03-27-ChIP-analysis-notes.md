@@ -44,3 +44,9 @@ samtools view -@ 4 -F 1540 -u -b abcam.dup.bam | samtools sort -@ 4 -o abcam.fin
 samtools index abcam.final.bam
 samtools flagstat abcam.final.bam > flagstat.final.txt
 ```
+
+### Peak calling
+```{shell}
+macs2 callpeak -t abcam.final.bam -c input.final.bam -f BAMPE -g mm -n abcam_chip -B -q 0.1 --keep-dup all --SPMR
+annotatePeaks.pl ${PEAKFILE} mm10 -gtf ${GENCODE_GTF}
+```
