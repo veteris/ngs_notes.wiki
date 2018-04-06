@@ -13,6 +13,12 @@
 
 ### Alignment
 
+Which one to use:
+1) bwa aln for ~50bp reads
+2) bwa mem for >70bp reads
+3) bowtie2 gives more fine control of alignment
+4) STAR is faster but the documentation is a mess to figure out
+
 **Using STAR aligner**
 
 **Using bwa aln**
