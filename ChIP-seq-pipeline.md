@@ -33,6 +33,16 @@ bwa sampe \
   fq2
 | gzip -nc > abcam.bwa.sam
 ```
+**Using bwa mem (longer reads)**
+
+```{shell}
+bwa mem \
+  -t ${THREAD_NO} \
+  -M \
+  mm10.fa pair_1.fq pair2.fq > chip.sam
+  
+```
+
 
 **Using bowtie2**
 ```shell
