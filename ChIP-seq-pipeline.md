@@ -65,26 +65,20 @@ bowtie2 \
   -1 ${FASTQ_1} -2 ${FASTQ_2} \
   -S ${RAW_SAM_FILE}
 ```
-### Filtering
+### Filtering and deduplication
 
 samtools documentation: <http://www.htslib.org/doc/samtools.html>
 
 Explanation of the samtools flags: <https://broadinstitute.github.io/picard/explain-flags.html>
 
--F 1548 -f 2 : keeps the multimapping reads
-
--F 1804 -f 2 : removes the multimapping reads
-
 ```shell
-samtools -u ${RAW_SAM_FILE} | samtools sort -@ 4 -o ${RAW_BAM_FILE}
-samtools view -F 1548 -f 2 -q 30 -u ${RAW_BAM_FILE} | samtools sort -n -@ 4 -o {$NAMESRT_BAM} 
-samtools fixmate -r ${NAMESRT_BAM} ${FIXMATE_BAM}
-samtools view -F 1548 -f 2 -u ${ALIGNED}.fixmate.SAM | samtools sort -@ 4 -o {$ALIGNED}.filt.SAM
+samtools view -u input.raw.sam | samtools sort -@ 4 -o input.raw.bam
+samtools view -F 1804 -f 2 -q 10 -u input.raw.bam | samtools sort -n -@ 4 -o input.namesrt.bam
+samtools fixmate -r input.namesrt.bam input.fixmate.bam
+samtools view -@ 4 -u input.fixmate.bam | samtools sort -@ 4 -o input.filt.bam
+sambamba markdup -t 4 --tmpdir=./tmp input.filt.bam input.dup.bam
+samtools view -@ 4 -F 1804 -f 2 -u -b input.dup.bam | samtools sort -@ 4 -o input.final.bam
+macs2 callpeak -t ${TREATMENT}.bam -c input.final.bam -f BAMPE -g mm -n ${PREFIX} -B -q 0.05 --keep-dup all --SPMR
 ```
 
-### Deduplication
-
-```shell
-java -Xmx4G -jar ${MARKDUP} INPUT=${ALIGNED}.filt.SAM OUTPUT=${ALIGNED}.dedup.SAM METRICS_FILE=${ALIGNED}.dedup.QC VALIDATION_STRINGENCY=LENIENT ASSUME_SORTED=TRUE REMOVE_DUPLICATES=FALSE
-```
 
